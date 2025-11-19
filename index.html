@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teachable Machine — Upload Detector</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- TensorFlow and Teachable Machine libs -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <h1>Upload & Detect</h1>
+        <p class="muted">Drop or choose an image — the model will predict and show percentages with animated bars.</p>
+      </div>
+      <div class="brand">AI Detector</div>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <label class="upload-box" for="imageUpload">
+          <input id="imageUpload" type="file" accept="image/*" />
+          <div class="upload-inner">
+            <span class="plus">+</span>
+            <span>Choose or drop image</span>
+          </div>
+        </label>
+
+        <div class="model-info">
+          <button id="loadModelBtn" class="btn">Load Model</button>
+          <div id="modelStatus" class="status muted">Model not loaded</div>
+        </div>
+      </div>
+
+      <div class="preview-area">
+        <div class="image-wrap">
+          <img id="preview" alt="preview" src="" />
+          <canvas id="hiddenCanvas" width="224" height="224" style="display:none"></canvas>
+        </div>
+
+        <div class="results">
+          <h2>Predictions</h2>
+          <div id="labels" class="labels"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="footer muted">Change the model path in <code>modelLoader.js</code> if your model folder has a different name.</footer>
+  </main>
+
+  <!-- app.js is a module (imports model path) -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
